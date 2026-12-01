@@ -1,5 +1,5 @@
 PACKAGES = flake8 mypy pygame-ce
-MAP ?= maps/medium/03_priority_puzzle.txt
+MAP ?= maps/hard/02_capacity_hell.txt
 
 install:
 	@pip install $(PACKAGES)

@@ -167,4 +167,5 @@ D4-goal D5-goal
   mypy and flake8 documentation; pygame-ce documentation.
 
 **Use of AI.** GitHub Copilot (an LLM assistant) was used to discuss the
-data model (graph vs. tree), draft the parser, help with the pygame implementation,write the README and to reviewthe code against the subject.
+data model (graph vs. tree), draft the parser, help with the pygame implementation,
+add comments throughout the code, write the README and to reviewthe code against the subject.

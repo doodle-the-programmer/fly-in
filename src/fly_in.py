@@ -1,7 +1,6 @@
 """Command-line entry point of the Fly-in drone simulation."""
 
 import argparse
-import os
 import sys
 
 from parser.config import Config, ConfigError
@@ -50,13 +49,9 @@ class FlyIn:
                 return self._show(sim, turns)
         except (ConfigError, SimulationError) as err:
             return self._fail(str(err))
-        except BrokenPipeError:
-            # The reader closed the pipe (e.g. `| head`). Point stdout at
-            # /dev/null so that Python's exit-time flush does not fail.
-            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         except KeyboardInterrupt:
-            return 130  # shell convention: 128 + signal 2 (Ctrl-C)
-        except Exception as err:  # last resort: report, do not crash
+            return 130
+        except Exception as err:
             return self._fail(f"unexpected {type(err).__name__}: {err}")
         return 0
 
